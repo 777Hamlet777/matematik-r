@@ -1,0 +1,307 @@
+.container {
+  width: 100%;
+  min-height: 100vh;
+  background: #080f18;
+  color: #e8eef5;
+  padding: 6px 4.4% 50px;
+  font-family: Arial, sans-serif;
+}
+
+.top_line {
+  width: 100%;
+//   height: 1px;
+//   background: #1b2938;
+  margin-bottom: 40px;
+}
+
+.breadcrumb {
+  color: #8493a5;
+  font-size: 11px;
+  margin-bottom: 24px;
+}
+
+.header {
+  margin-bottom: 42px;
+
+  .eyebrow {
+    display: block;
+    color: #43ddcf;
+    font-size: 11px;
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    font-size: 30px;
+    font-weight: 500;
+    margin: 0 0 12px;
+    letter-spacing: -0.5px;
+  }
+
+  p {
+    color: #9baabd;
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0;
+  }
+}
+
+.concepts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.concept_card {
+  background: #101d2c;
+  border: 1px solid #1b3045;
+  border-radius: 11px;
+  padding: 15px;
+  min-height: 138px;
+  transition:
+    border-color 0.3s,
+    transform 0.3s;
+
+  &:hover {
+    border-color: #35cfc1;
+    transform: translateY(-3px);
+  }
+
+  .number {
+    display: block;
+    color: #43ddcf;
+    font-size: 10px;
+    margin-bottom: 12px;
+  }
+
+  h3 {
+    font-size: 15px;
+    font-weight: 500;
+    margin: 0 0 14px;
+  }
+
+  p {
+    color: #9baabd;
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 0;
+  }
+}
+
+.examples {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.definition_card,
+.dice_card {
+  background: #101d2c;
+  border: 1px solid #1b3045;
+  border-radius: 11px;
+  padding: 17px;
+  min-width: 0;
+
+  h2 {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0 0 12px;
+  }
+}
+
+.definition_card {
+  background: #10272e;
+  border-color: #193b43;
+}
+
+.card_description {
+  color: #9baabd;
+  font-size: 11px;
+  line-height: 1.7;
+  margin: 0 0 24px;
+}
+
+.formula {
+  color: #43ddcf;
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.formula_text {
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+
+.note {
+  color: #94a4b7;
+  font-size: 10px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.dice_numbers {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 20px;
+}
+
+.dice_number {
+  height: 50px;
+  border-radius: 9px;
+  background: #19293a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #aab8c9;
+  font-size: 18px;
+
+  &.active {
+    background: #20564f;
+    color: #43ddcf;
+  }
+}
+
+.result {
+  color: #43ddcf;
+  font-size: 23px;
+  margin-bottom: 12px;
+  font-weight: 400;
+}
+
+.exercise {
+  background: #101d2c;
+  border: 1px solid #1b3045;
+  border-radius: 11px;
+  padding: 17px;
+  min-height: 150px;
+
+  h2 {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0 0 12px;
+  }
+
+  p {
+    color: #9baabd;
+    font-size: 11px;
+    line-height: 1.8;
+    margin: 0 0 26px;
+  }
+
+  .answer {
+    color: #43ddcf;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+}
+
+@media (max-width: 900px) {
+  .container {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+
+  .concepts {
+    gap: 10px;
+  }
+
+  .concept_card {
+    padding: 13px;
+  }
+
+  .examples {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .dice_numbers {
+    gap: 7px;
+  }
+
+  .dice_number {
+    height: 43px;
+  }
+}
+
+@media (max-width: 650px) {
+  .container {
+    padding: 6px 18px 35px;
+  }
+
+  .header {
+    margin-bottom: 28px;
+
+    h1 {
+      font-size: 26px;
+    }
+  }
+
+  .concepts {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .concept_card {
+    min-height: auto;
+    padding: 17px;
+
+    h3 {
+      margin-bottom: 10px;
+    }
+  }
+
+  .examples {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .definition_card,
+  .dice_card {
+    padding: 18px;
+  }
+
+  .dice_numbers {
+    gap: 10px;
+  }
+
+  .dice_number {
+    height: 48px;
+    font-size: 16px;
+  }
+
+  .result {
+    font-size: 21px;
+  }
+
+  .exercise {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  .container {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+
+  .dice_numbers {
+    gap: 6px;
+  }
+
+  .dice_number {
+    height: 40px;
+    font-size: 14px;
+  }
+
+  .result {
+    font-size: 19px;
+  }
+
+  .formula_text {
+    font-size: 14px;
+  }
+}

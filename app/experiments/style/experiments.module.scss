@@ -1,0 +1,573 @@
+.experiments {
+  width: 100%;
+  min-height: 100vh;
+  padding: 35px 6%;
+  background: #080f18;
+  color: #f1f5f9;
+
+  .breadcrumb {
+    color: #8493a5;
+    font-size: 13px;
+    margin-bottom: 35px;
+  }
+
+  .header {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 40px;
+
+    .eyebrow {
+      color: #53e2ce;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    h1 {
+      font-size: 42px;
+      margin: 15px 0;
+      font-weight: 800;
+    }
+
+    p {
+      color: #9baabd;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+  }
+
+  .tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+  }
+
+  .tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 22px;
+    border: 1px solid #263546;
+    border-radius: 12px;
+    background: #101c29;
+    color: #aebdce;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.25s;
+
+    span {
+      font-size: 19px;
+    }
+
+    &:hover {
+      border-color: #53e2ce;
+      color: #ffffff;
+    }
+  }
+
+  .activeTab {
+    background: #123c3b;
+    border-color: #53e2ce;
+    color: #53e2ce;
+  }
+
+  .content {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 25px;
+    align-items: stretch;
+    max-width: 1250px;
+    margin: 0 auto;
+  }
+
+  .controlCard,
+  .resultsCard {
+    background: #101c29;
+    border: 1px solid #263546;
+    border-radius: 20px;
+    padding: 30px;
+  }
+
+  .controlCard {
+    h2 {
+      font-size: 23px;
+      margin-bottom: 8px;
+    }
+  }
+
+  .description {
+    color: #8999ab;
+    font-size: 14px;
+  }
+
+  .visual {
+    min-height: 270px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 15px 0 25px;
+  }
+
+  .coin {
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 15px;
+    background: linear-gradient(145deg, #53e2ce, #167d78);
+    color: #071b1b;
+    font-size: 17px;
+    font-weight: 800;
+    box-shadow: 0 0 35px #53e2ce35;
+  }
+
+  .dice {
+    width: 135px;
+    height: 135px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 25px;
+    background: linear-gradient(145deg, #78baff, #376bb7);
+    color: #ffffff;
+    font-size: 65px;
+    box-shadow: 0 0 35px #78baff35;
+
+    span {
+      font-size: 55px;
+      font-weight: 800;
+    }
+  }
+
+  .rouletteContainer {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .roulette {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 0deg,
+      #3b82f6 0deg 90deg,
+      #facc15 90deg 180deg,
+      #ef4444 180deg 270deg,
+      #f97316 270deg 360deg
+    );
+    border: 6px solid #e2e8f0;
+    box-shadow:
+      0 0 0 5px #263546,
+      0 0 35px #00000070,
+      inset 0 0 15px #00000035;
+    transition: transform 4s cubic-bezier(0.12, 0.75, 0.15, 1);
+    will-change: transform;
+  }
+
+  .roulette::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 2px solid #ffffff80;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .rouletteCenter {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #080f18;
+    border: 4px solid #ffffff;
+    color: #ffffff;
+    font-size: 22px;
+    box-shadow: 0 0 12px #00000070;
+  }
+
+  .roulettePointer {
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 13px solid transparent;
+    border-right: 13px solid transparent;
+    border-top: 27px solid #ffffff;
+    z-index: 5;
+    filter: drop-shadow(0 3px 4px #00000080);
+  }
+
+  .rouletteResult {
+    position: absolute;
+    bottom: -38px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #f1f5f9;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .playingCard {
+    width: 115px;
+    height: 155px;
+    background: #f8fafc;
+    border-radius: 13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 15px;
+    font-size: 27px;
+    box-shadow: 0 0 30px #ffffff15;
+    transition: color 0.3s ease;
+
+    strong {
+      font-size: 48px;
+      align-self: center;
+    }
+  }
+
+  .inputForm {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #dce5ef;
+    }
+
+    input {
+      width: 100%;
+      height: 48px;
+      border-radius: 10px;
+      border: 1px solid #34485c;
+      outline: none;
+      background: #080f18;
+      color: #ffffff;
+      padding: 0 15px;
+      font-size: 15px;
+      transition: 0.2s;
+
+      &::placeholder {
+        color: #65778a;
+      }
+
+      &:focus {
+        border-color: #53e2ce;
+        box-shadow: 0 0 0 3px #53e2ce18;
+      }
+    }
+  }
+
+  .error {
+    color: #f58b9c;
+    font-size: 12px;
+  }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+
+    button {
+      flex: 1;
+      min-height: 46px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+  }
+
+  .runButton {
+    border: none;
+    background: #53e2ce;
+    color: #071b1b;
+
+    &:hover:not(:disabled) {
+      background: #35cbb6;
+      transform: translateY(-2px);
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+
+  .resetButton {
+    border: 1px solid #40536a;
+    background: transparent;
+    color: #c4d0dd;
+
+    &:hover {
+      background: #263546;
+      color: #ffffff;
+    }
+  }
+
+  .resultsCard {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .resultsHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 35px;
+
+    h2 {
+      font-size: 21px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: #8999ab;
+      font-size: 13px;
+    }
+  }
+
+  .resultBadge {
+    background: #123c3b;
+    color: #53e2ce;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .chart {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+  }
+
+  .chartItem {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .chartInfo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+
+    span:first-child {
+      color: #dce5ef;
+    }
+
+    span:last-child {
+      font-weight: 700;
+    }
+  }
+
+  .progress {
+    width: 100%;
+    height: 9px;
+    background: #263546;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .progressFill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.6s ease;
+  }
+
+  .count {
+    color: #8292a5;
+    font-size: 12px;
+  }
+
+  .summary {
+    margin-top: 35px;
+    padding: 20px;
+    border-radius: 13px;
+    background: #0b2830;
+    border: 1px solid #17434a;
+
+    h3 {
+      color: #53e2ce;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #a7b7c7;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+  }
+
+  .statistics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  .statItem {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px 12px;
+    border-radius: 12px;
+    background: #0b1520;
+    border: 1px solid #263546;
+
+    span {
+      color: #8999ab;
+      font-size: 11px;
+    }
+
+    strong {
+      color: #53e2ce;
+      font-size: 17px;
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .experiments {
+    .content {
+      grid-template-columns: 1fr;
+    }
+
+    .controlCard,
+    .resultsCard {
+      padding: 25px;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .experiments {
+    padding: 25px 4%;
+
+    .breadcrumb {
+      margin-bottom: 25px;
+    }
+
+    .header {
+      margin-bottom: 30px;
+
+      h1 {
+        font-size: 32px;
+      }
+
+      p {
+        font-size: 13px;
+      }
+
+      .eyebrow {
+        font-size: 9px;
+        letter-spacing: 1px;
+      }
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 25px;
+    }
+
+    .tab {
+      padding: 12px 7px;
+      font-size: 12px;
+      gap: 6px;
+    }
+
+    .controlCard,
+    .resultsCard {
+      padding: 20px 16px;
+      border-radius: 15px;
+    }
+
+    .controlCard h2 {
+      font-size: 20px;
+    }
+
+    .visual {
+      min-height: 245px;
+    }
+
+    .rouletteContainer {
+      transform: scale(0.9);
+    }
+
+    .actions {
+      flex-direction: column;
+    }
+
+    .resultsHeader {
+      align-items: flex-start;
+      margin-bottom: 25px;
+
+      h2 {
+        font-size: 18px;
+      }
+    }
+
+    .statistics {
+      grid-template-columns: 1fr;
+    }
+
+    .statItem {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .summary {
+      padding: 16px;
+    }
+  }
+}
+
+@media (max-width: 380px) {
+  .experiments {
+    .rouletteContainer {
+      transform: scale(0.8);
+    }
+
+    .header h1 {
+      font-size: 28px;
+    }
+  }
+}

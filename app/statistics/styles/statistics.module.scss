@@ -1,0 +1,310 @@
+.statistics {
+  width: 100%;
+  min-height: 100vh;
+  background: #080f18;
+  color: #e1e8f0;
+  padding: 20px 0 40px;
+  font-family: Arial, sans-serif;
+
+  .container {
+    width: 92%;
+    max-width: 1340px;
+    margin: 0 auto;
+  }
+
+  .breadcrumb {
+    color: #8999aa;
+    font-size: 11px;
+    margin-bottom: 30px;
+  }
+
+  .header {
+    margin-bottom: 38px;
+
+    .label {
+      color: #52dfd0;
+      font-size: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 500;
+      margin: 12px 0;
+    }
+
+    p {
+      color: #94a3b5;
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 650px;
+    }
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .card {
+    background: #101c2b;
+    border: 1px solid #1c3043;
+    border-radius: 10px;
+    padding: 16px;
+    min-height: 118px;
+    transition: 0.3s;
+
+    &:hover {
+      border-color: #52dfd0;
+      transform: translateY(-3px);
+    }
+
+    span {
+      color: #52dfd0;
+      font-size: 11px;
+    }
+
+    h3 {
+      font-size: 16px;
+      font-weight: 500;
+      margin: 12px 0;
+    }
+
+    p {
+      color: #91a0b2;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+  }
+
+  .content {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+
+  .chartCard,
+  .calculationCard {
+    background: #101c2b;
+    border: 1px solid #1c3043;
+    border-radius: 11px;
+    padding: 20px;
+    min-width: 0;
+
+    h2 {
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+  }
+
+  .subtitle {
+    color: #91a0b2;
+    font-size: 12px;
+    margin-bottom: 30px;
+  }
+
+  .chart {
+    height: 145px;
+    position: relative;
+    display: flex;
+    align-items: stretch;
+  }
+
+  .chartGrid {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    .gridLine {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+
+      span {
+        color: #8999aa;
+        font-size: 10px;
+        width: 4px;
+      }
+
+      div {
+        flex: 1;
+        height: 1px;
+        background: #1e3041;
+      }
+    }
+  }
+
+  .bars {
+    position: relative;
+    z-index: 2;
+    width: calc(100% - 35px);
+    margin-left: 25px;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+  }
+
+  .barWrapper {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+
+    .bar {
+      width: 46px;
+      max-width: 70%;
+      background: #4d83aa;
+      border-radius: 5px;
+      transition: 0.3s;
+
+      &:hover {
+        background: #52dfd0;
+      }
+    }
+
+    .activeBar {
+      background: #52dfd0;
+    }
+
+    span {
+      color: #a2b0bf;
+      font-size: 11px;
+    }
+  }
+
+  .chartFooter {
+    text-align: center;
+    color: #91a0b2;
+    font-size: 11px;
+    margin-top: 18px;
+  }
+
+  .calculations {
+    margin-top: 24px;
+  }
+
+  .calculation {
+    padding: 16px 0;
+    border-bottom: 1px solid #1e3041;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    h4 {
+      color: #52dfd0;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: #a0adbc;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+  }
+
+  .infoCard {
+    background: #10282e;
+    border: 1px solid #173a40;
+    border-radius: 11px;
+    padding: 22px;
+
+    h2 {
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #98aab4;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .statistics {
+    padding-top: 20px;
+
+    .container {
+      width: 94%;
+    }
+
+    .cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content {
+      grid-template-columns: 1fr;
+    }
+
+    .card {
+      min-height: 120px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .statistics {
+    .header {
+      margin-bottom: 25px;
+
+      h1 {
+        font-size: 27px;
+      }
+
+      p {
+        font-size: 12px;
+      }
+    }
+
+    .cards {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .card {
+      min-height: auto;
+      padding: 18px;
+    }
+
+    .chartCard,
+    .calculationCard {
+      padding: 16px;
+    }
+
+    .chartCard h2,
+    .calculationCard h2 {
+      font-size: 16px;
+    }
+
+    .barWrapper .bar {
+      width: 32px;
+    }
+
+    .infoCard {
+      padding: 17px;
+
+      h2 {
+        font-size: 16px;
+      }
+
+      p {
+        font-size: 12px;
+      }
+    }
+  }
+}

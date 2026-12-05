@@ -1,0 +1,179 @@
+.cardSection {
+  width: 100%;
+  padding: 40px 4.6%;
+  background: #070e16;
+  color: #edf3fa;
+  box-sizing: border-box;
+}
+
+.sectionBlock {
+  width: 100%;
+  margin-bottom: 46px;
+
+  h2 {
+    font-size: 24px;
+    font-weight: 500;
+    margin: 0 0 10px;
+    color: #edf3fa;
+  }
+}
+
+.subtitle {
+  color: #91a2b6;
+  font-size: 13px;
+  margin: 0 0 28px;
+  line-height: 1.6;
+}
+
+.stepsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.stepCard {
+  background: #0e1a28;
+  border: 1px solid #1d3247;
+  border-radius: 14px;
+  padding: 18px;
+  min-height: 177px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  transition: 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    border-color: #35d6c5;
+    background: #112132;
+  }
+
+  .number {
+    color: #39d9ca;
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+
+  h3 {
+    font-size: 17px;
+    font-weight: 500;
+    margin: 0 0 12px;
+    color: #edf3fa;
+  }
+
+  p {
+    font-size: 12px;
+    color: #9baec2;
+    line-height: 1.6;
+    margin: 0 0 20px;
+  }
+
+  a {
+    font-size: 12px;
+    color: #35d6c5;
+    text-decoration: none;
+    margin-top: auto;
+    transition: 0.2s;
+
+    &:hover {
+      color: #ffffff;
+    }
+  }
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.statsCard {
+  background: #0d1925;
+  border: 1px solid #1d3247;
+  border-radius: 14px;
+  padding: 18px;
+  min-height: 186px;
+  box-sizing: border-box;
+  transition: 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    border-color: #35d6c5;
+  }
+
+  .statValue {
+    display: block;
+    color: #48dfce;
+    font-size: 34px;
+    font-weight: 400;
+    margin-bottom: 14px;
+  }
+
+  &:nth-child(2) .statValue {
+    color: #71b9ff;
+  }
+
+  h3 {
+    color: #edf3fa;
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0 0 14px;
+  }
+
+  p {
+    color: #9baec2;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .cardSection {
+    padding: 35px 3%;
+  }
+
+  .stepsGrid,
+  .statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .cardSection {
+    padding: 28px 18px;
+  }
+
+  .sectionBlock {
+    margin-bottom: 38px;
+
+    h2 {
+      font-size: 21px;
+    }
+  }
+
+  .subtitle {
+    font-size: 12px;
+    margin-bottom: 20px;
+  }
+
+  .stepsGrid,
+  .statsGrid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .stepCard {
+    min-height: 165px;
+    padding: 18px;
+  }
+
+  .statsCard {
+    min-height: 160px;
+    padding: 18px;
+
+    .statValue {
+      font-size: 30px;
+    }
+  }
+}
